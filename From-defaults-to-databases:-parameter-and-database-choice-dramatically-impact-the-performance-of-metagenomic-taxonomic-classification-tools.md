@@ -2,6 +2,8 @@ Welcome to the kraken_metaphlan_comparison wiki!
 
 This repository contains information on all analyses carried out for Wright, Comeau and Langille (under revision, preprint available [here](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1)).
 
+Please get in touch with [Robyn Wright](mailto:robyn.wright@dal.ca) with any questions.
+
 There are R markdown documents describing all of the analyses run in r_markdown. Following the numbered .Rmd documents in order will run through all database building, classification of samples, processing and analysis of classifications and figure generation. There are all also available as HTML documents [here](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAA48jOBHuwc5CBCO5_KUtvUa/R_code_markdown?dl=0&subfolder_nav_tracking=1).
 
 All databases that we used and created as well as samples used and intermediate files created during the analysis are on [Dropbox](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC-BkJja8LvlDoNDB4qgnHNa?dl=0). Please follow the README files within the Dropbox folders for more details on these files.
