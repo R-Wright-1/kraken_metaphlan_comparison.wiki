@@ -28,9 +28,9 @@ In addition to following the instructions that we've made below, I also recommen
 4. Enter a name for the key pair.
 5. Choose **RSA** for the key pair type.
 6. Choose .pem if you are going to be logging in from Mac/Linux and .ppk if you will be logging in from Windows.
-6. Select **"Create key pair"**.
-7. The key pair file will be downloaded by your browser and you can move it to whichever location you prefer (note that you will need to know the location of the file). 
-8. If you will use Mac/Linux then go to the Terminal and enter the following command:
+7. Select **"Create key pair"**.
+8. The key pair file will be downloaded by your browser and you can move it to whichever location you prefer (note that you will need to know the location of the file). 
+9. If you will use Mac/Linux then go to the Terminal and enter the following command:
 ```
 chmod 400 key-pair-name.pem
 ```
@@ -44,9 +44,9 @@ You will need to change `key-pair-name.pem` to whatever name your key file has.
 4. Enter a name for the security group. Amazon recommends that you add the region that you will use to this name. For example, I have been using the US East region and named my group the following: `RW_SG_useast1`.
 5. Select the default VPC for the region.
 6. You now have to add some rules so that you will be able to access an instance that you create with this security group. There is guidance on the suggested rules for different use cases [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html), but I used the following:
-6a. Choose HTTP from the drop down list. In source, choose "Anywhere". Click add rule.
-6b. Choose HTTPS from the drop down list. In source, choose "Anywhere". Click add rule.
-6c. Choose SSH from the drop down list. In source click "My IP" - this should automatically add your IP address. 
+    1. Choose HTTP from the drop down list. In source, choose "Anywhere". Click add rule.
+    2. Choose HTTPS from the drop down list. In source, choose "Anywhere". Click add rule.
+    3. Choose SSH from the drop down list. In source click "My IP" - this should automatically add your IP address. 
 7. Click **"Create security group"**.
 
 # Launch an AWS instance from the AMI
@@ -60,8 +60,8 @@ This section is modified from the [AWS instructions on this topic](https://aws.a
 5. First, give your instance a name (this can be anything that you like). 
 6. The application and OS images should already show the MicrobiomeHelper2 image.
 7. Now we will choose the instance type: 
-   If you want to be able to run the NCBI RefSeq Complete V205 database then I recommend the x2idn.24xlarge instance type. This has 1536 GB memory and costs ~$10 (USD) per hour (as of writing this tutorial). 
-   Note that I was not able to launch this immediately after creating my account because I did not have access to enough vCPUs. My limit was increased immediately to 16 vCPUs by submitting a support request, but only to 96 after speaking with my AWS Account Solution Architect. With 16 vCPUs, you will be able to launch the x1e.4xlarge instance, which has 488 GB memory and is ~$3.33 (USD) per hour. This would allow you plenty of memory for running one of the slightly smaller databases (*e.g.* the ChocoPhlAn 3-equivalent database).  
+    If you want to be able to run the NCBI RefSeq Complete V205 database then I recommend the x2idn.24xlarge instance type. This has 1536 GB memory and costs ~$10 (USD) per hour (as of writing this tutorial). 
+    Note that I was not able to launch this immediately after creating my account because I did not have access to enough vCPUs. My limit was increased immediately to 16 vCPUs by submitting a support request, but only to 96 after speaking with my AWS Account Solution Architect. With 16 vCPUs, you will be able to launch the x1e.4xlarge instance, which has 488 GB memory and is ~$3.33 (USD) per hour. This would allow you plenty of memory for running one of the slightly smaller databases (*e.g.* the ChocoPhlAn 3-equivalent database).  
 8. Select a key pair for login. If you already made this above, then select this from the dropdown menu. If If you didn't make a key pair yet then follow those instructions now. 
 9. In the network settings, under firewall, click **"Select existing security group"**. Here, you should choose the security group that you made above. If you didn't make a security group yet then follow those instructions now. 
 10. Now go to Configure storage. You will need to add enough storage here that you can store the database (if you are using NCBI RefSeq Complete database then this is about 1200 GB, for the sizes of the others check the methods section of the paper) as well as your samples and the Kraken2 output files. I would add enough storage for size of database + (size of samples * 2) to ensure that you have enough space for the Kraken2 output files. 
