@@ -45,9 +45,13 @@ This section is modified from the [Connect to your Linux instance AWS instructio
 
 1. Assuming that you are used to using your Terminal window, open a window.
 2. Log in with the following information:
-```ssh -i /path/key-pair-name.pem ec2-user@instance-public-dns-name```
+```
+ssh -i /path/key-pair-name.pem ec2-user@instance-public-dns-name
+```
 Your `/path/key-pair-name.pem` should be the location of your key file and `instance-public-dns-name` can be found under Public IPv4 DNS in the Instance details. One of the times that I logged into an AWS instance, the command I used here looked like this:
-```ssh -i /Users/robynwright/Dropbox/Langille_Lab_postdoc/AWS/mh-aws.pem ec2-user@ec2-54-86-134-123.compute-1.amazonaws.com```
+```
+ssh -i /Users/robynwright/Dropbox/Langille_Lab_postdoc/AWS/mh-aws.pem ec2-user@ec2-54-86-134-123.compute-1.amazonaws.com
+```
 3. You may need to type "yes" to say that you want to continue connecting, and then you should see that you have been logged into the instance. 
 
 Now you are ready to run some of your data!
@@ -57,10 +61,14 @@ Now you are ready to run some of your data!
 For this, you should either have some fasta/fastq files of your own for analysis, or you can use a subset of the samples that we used in the paper for test purposes. Use either step 1 or step 2 below. Note that if you are using your own samples, then you should run the precursor steps to Kraken2 shown in the [tutorial here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3).
 
 1. Upload your own data (do this from a new terminal window that is logged into your computer):
-```scp -i /path/key-pair-name.pem -r folder_to_upload ec2-user@instance-public-dns-name:~/.```
+```
+scp -i /path/key-pair-name.pem -r folder_to_upload ec2-user@instance-public-dns-name:~/.
+```
 As above, you should replace `/path/key-pair-name.pem` with your key file and `instance-public-dns-name` with your Public IPv4 DNS.
 An example command for me looked like this:
-```scp -i  /Users/robynwright/Dropbox/Langille_Lab_postdoc/AWS/mh-aws.pem -r IMR_sample/ ec2-user@ec2-54-86-134-123.compute-1.amazonaws.com:~/.```
+```
+scp -i  /Users/robynwright/Dropbox/Langille_Lab_postdoc/AWS/mh-aws.pem -r IMR_sample/ ec2-user@ec2-54-86-134-123.compute-1.amazonaws.com:~/.
+```
 2. Get the test sample files:
 ```
 mkdir test_samples
@@ -132,7 +140,11 @@ wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADyAmDrH-dYLEDFBVTKsQVma/databa
 wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADVcKnDoMEnu1XR5hE8Kn63a/databases/kraken2_chocophlanV30-201901/seqid2taxid.map?dl=1 -O seqid2taxid.map
 ```
 
+# Run Kraken2 and Bracken on your samples
 
+You can follow the tutorial [here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3) for classifying reads with Kraken2 and Bracken.
+
+If you are using the test samples then you can follow the instructions [here](https://github.com/R-Wright-1/kraken_metaphlan_comparison/blob/main/r_markdown/Compare-new-database.Rmd).
 
    
 
