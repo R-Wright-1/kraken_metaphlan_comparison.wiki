@@ -2,6 +2,8 @@ We have created an [Amazon Machine Image (AMI)](https://docs.aws.amazon.com/AWSE
 
 Please note that we are not affiliated with Amazon in any way and will not be getting paid for you following these instructions or when you use a server instance that requires payment. Creating the AMI through Amazon Web Services was the easiest way for us to make a server available that has everything necessary pre-installed, and will allow you to have the RAM for running some of the larger databases. Also note that you will need to increase the available RAM from what is available by default if you wish to run the largest NCBI RefSeq Complete V205 database. My best recommendation is to first try following the instructions as they are here, and to contact Amazon to request any increases required - I have found them to be helpful, knowledgable and quick to respond. 
 
+If this is the first time you are trying to use a Terminal window or analyse samples then I strongly recommend going through some of the tutorials and pages at [Microbiome Helper](https://github.com/LangilleLab/microbiome_helper/wiki) first so that you don't pay for more time than you need to.
+
 # Creating an Amazon Web Services account
 
 Click [here](https://aws.amazon.com/free/free-tier/) to create a free account.
@@ -39,8 +41,99 @@ This section is modified from the [AWS instructions on this topic](https://aws.a
 # Logging into the instance
 
 Assuming that you have followed the above instructions to launch an instance, now you can log into it.
-This section is modified from the [Connect to your Linux instance AWS instructions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstances.html).
+This section is modified from the [Connect to your Linux instance AWS instructions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstances.html). We will use the ssh instructions here, but if you wish to do this a different way, please follow the AWS instructions at the link. 
 
-1. 
+1. Assuming that you are used to using your Terminal window, open a window.
+2. Log in with the following information:
+```ssh -i /path/key-pair-name.pem ec2-user@instance-public-dns-name```
+Your `/path/key-pair-name.pem` should be the location of your key file and `instance-public-dns-name` can be found under Public IPv4 DNS in the Instance details. One of the times that I logged into an AWS instance, the command I used here looked like this:
+```ssh -i /Users/robynwright/Dropbox/Langille_Lab_postdoc/AWS/mh-aws.pem ec2-user@ec2-54-86-134-123.compute-1.amazonaws.com```
+3. You may need to type "yes" to say that you want to continue connecting, and then you should see that you have been logged into the instance. 
+
+Now you are ready to run some of your data!
+
+# Upload your data (or the test samples) to the AWS instance
+
+For this, you should either have some fasta/fastq files of your own for analysis, or you can use a subset of the samples that we used in the paper for test purposes. Use either step 1 or step 2 below. Note that if you are using your own samples, then you should run the precursor steps to Kraken2 shown in the [tutorial here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3).
+
+1. Upload your own data (do this from a new terminal window that is logged into your computer):
+```scp -i /path/key-pair-name.pem -r folder_to_upload ec2-user@instance-public-dns-name:~/.```
+As above, you should replace `/path/key-pair-name.pem` with your key file and `instance-public-dns-name` with your Public IPv4 DNS.
+An example command for me looked like this:
+```scp -i  /Users/robynwright/Dropbox/Langille_Lab_postdoc/AWS/mh-aws.pem -r IMR_sample/ ec2-user@ec2-54-86-134-123.compute-1.amazonaws.com:~/.```
+2. Get the test sample files:
+```
+mkdir test_samples
+cd test_samples
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AABvggSeIoCuOZKhKVA-1C-1a/datasets/simulated_mock_samples/ani100_cHIGH_stFalse_r0.fastq.gz?dl=1 -O ani100_cHIGH_stFalse_r0.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAlF4IDuh_DGg99Qrspf1Hma/datasets/simulated_mock_samples/ani95_cLOW_stTrue_r1.fastq.gz?dl=1 -O ani95_cLOW_stTrue_r1.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADPpsypaYGAymr7XnEGVcmVa/datasets/simulated_mock_samples/ani99_cHIGH_stFalse_r7.fastq.gz?dl=1 -O ani99_cHIGH_stFalse_r7.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAB8o5EUa-zwPXoMza3nCtQta/datasets/simulated_mock_samples/ani100_cHIGH_stTrue_r4.fastq.gz?dl=1 -O ani100_cHIGH_stTrue_r4.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AABLMORfvsFDqJfcDtWJ4DJea/datasets/simulated_mock_samples/ani97_cHIGH_stFalse_r0.fastq.gz?dl=1 -O ani97_cHIGH_stFalse_r0.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADNwYH_ZiBTR2T65mykZa6Aa/datasets/simulated_mock_samples/ani99_cHIGH_stTrue_r1.fastq.gz?dl=1 -O ani99_cHIGH_stTrue_r1.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADH3i9TZ-HhxNCNeOrRFHB0a/datasets/simulated_mock_samples/ani100_cLOW_stFalse_r2.fastq.gz?dl=1 -O ani100_cLOW_stFalse_r2.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACILPTmgvgUdB32O9qpOGhWa/datasets/simulated_mock_samples/ani97_cHIGH_stTrue_r4.fastq.gz?dl=1 -O ani97_cHIGH_stTrue_r4.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAYLUx5CcwtKguI8WS2D-aYa/datasets/simulated_mock_samples/ani99_cLOW_stFalse_r2.fastq.gz?dl=1 -O ani99_cLOW_stFalse_r2.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACBK9DjE7Ud5JQxiPaPEjQaa/datasets/simulated_mock_samples/ani100_cLOW_stTrue_r8.fastq.gz?dl=1 -O ani100_cLOW_stTrue_r8.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AABT46ucHomePQEZP96DV0AAa/datasets/simulated_mock_samples/ani97_cLOW_stFalse_r7.fastq.gz?dl=1 -O ani97_cLOW_stFalse_r7.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADEqoos3l85FNS6OYHO_7cma/datasets/simulated_mock_samples/ani99_cLOW_stTrue_r6.fastq.gz?dl=1 -O ani99_cLOW_stTrue_r6.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADQE0oUYmOCsZ62T_E5qehca/datasets/simulated_mock_samples/ani95_cLOW_stFalse_r0.fastq.gz?dl=1 -O ani95_cLOW_stFalse_r0.fastq.gz
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC4w3sEJb4HnsoSAYISndKSa/datasets/simulated_mock_samples/ani97_cLOW_stTrue_r7.fastq.gz?dl=1 -O ani97_cLOW_stTrue_r7.fastq.gz
+```
+
+# Get the Kraken2 database
+
+Now you should choose which database to download based on how much memory/storage space you have. These commands are for downloading some of the databases that we made, but you can choose to download any database now, or make your own if you wish.
+Because you could become disconnected during some of this, I recommend using [tmux](https://github.com/tmux/tmux/wiki) or [screen](https://www.gnu.org/software/screen/) or something similar. These allow you to disconnect from the instance while leaving things running in the background, or run multiple things at once. Please see tutorials on these programs if you are unfamiliar.
+
+**NCBI RefSeq Complete V205 database** (the largest and best-performing Kraken2 database)
+```
+mkdir kraken2_RefSeqV205_Complete
+cd kraken2_RefSeqV205_Complete
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AABc_b055OqTprx94rgjq9aka/databases/kraken2_RefSeqV205_Complete/database150mers.kmer_distrib?dl=1 -O database150mers.kmer_distrib
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADtq94jLVtSlQSlmd5nvcF8a/databases/kraken2_RefSeqV205_Complete/database150mers.kraken?dl=1 -O database150mers.kraken
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAi5uQc4_-iGWqYqTsprNR_a/databases/kraken2_RefSeqV205_Complete/opts.k2d?dl=1 -O opts.k2d
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAASzwjcMHSmaEUb1aNROwXXa/databases/kraken2_RefSeqV205_Complete/taxo.k2d?dl=1 -O taxo.k2d
+mkdir hash_split
+cd hash_split
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADQEqhI8tpX18ba8qqUBwDqa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_1?dl=1 -O hash_split_1
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAhdfIuH_YzfOjSajgfRc79a/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_2?dl=1 -O hash_split_2
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAACU1YCiCKIbmpAskMNQuhxa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_3?dl=1 -O hash_split_3
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACoTmP_XVVbfJaMr7a6CgNNa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_4?dl=1 -O hash_split_4
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAEO2YBB43VNrogjVYJjwtwa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_5?dl=1 -O hash_split_5
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADV-DglW50n2ptpJj-6ZCZJa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_6?dl=1 -O hash_split_6
+
+mv hash_split_1 hash.k2d
+cat hash_split_2 >> hash.k2d
+rm hash_split_2
+cat hash_split_3 >> hash.k2d
+rm hash_split_3
+cat hash_split_4 >> hash.k2d
+rm hash_split_4
+cat hash_split_5 >> hash.k2d
+rm hash_split_5
+cat hash_split_6 >> hash.k2d
+rm hash_split_6
+cd ..
+mv hash_split/hash.k2d .
+rm -r hash_split
+```
+
+**ChocoPhlAn 3-equivalent database** (approx. 73 GB database with good trade-off between small size and reasonable classification accuracy)
+```
+mkdir kraken2_chocophlanV30-201901
+cd kraken2_chocophlanV30-201901
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AABACCxIhYU0Elg_2ev3e17za/databases/kraken2_chocophlanV30-201901/database150mers.kmer_distrib?dl=1 -O database150mers.kmer_distrib
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACu5uBobAFTXS37sohtQKgAa/databases/kraken2_chocophlanV30-201901/database150mers.kraken?dl=1 -O database150mers.kraken
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADXUzvIvZLGgIK6UItKNH0pa/databases/kraken2_chocophlanV30-201901/opts.k2d?dl=1 -O opts.k2d
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAB2ZqNc5zuA2ETTLcxpUtSba/databases/kraken2_chocophlanV30-201901/taxo.k2d?dl=1 -O taxo.k2d
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACVEkoq0hoz2usDaU_eLRtqa/databases/kraken2_chocophlanV30-201901/hash.k2d?dl=1 -O hash.k2d
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADyAmDrH-dYLEDFBVTKsQVma/databases/kraken2_chocophlanV30-201901/genomes_added.txt?dl=1 -O genomes_added.txt
+wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADVcKnDoMEnu1XR5hE8Kn63a/databases/kraken2_chocophlanV30-201901/seqid2taxid.map?dl=1 -O seqid2taxid.map
+```
+
+
+
+   
 
 
