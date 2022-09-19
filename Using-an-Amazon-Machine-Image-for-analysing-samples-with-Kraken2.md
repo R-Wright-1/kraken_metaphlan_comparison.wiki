@@ -15,8 +15,9 @@ In addition to following the instructions that we've made below, I also recommen
 
 # Initial setup for launching an instance
 
-1. Create a security group.
-2. Create a key pair. Select **"Create a new key pair"**. Give the key pair a name, select RSA and .pem if you are going to be logging in from Mac/Linux and .ppk if you will be logging in from Windows.
+1. Create a security group:
+2. Create a key pair:
+2a. Select **"Create a new key pair"**. Give the key pair a name, select RSA and .pem if you are going to be logging in from Mac/Linux and .ppk if you will be logging in from Windows.
 
 # Launch an AWS instance from the AMI
 
@@ -146,6 +147,12 @@ You can follow the tutorial [here](https://github.com/LangilleLab/microbiome_hel
 
 If you are using the test samples then you can follow the instructions [here](https://github.com/R-Wright-1/kraken_metaphlan_comparison/blob/main/r_markdown/Compare-new-database.Rmd).
 
-   
+If you will terminate the instance (as suggested below, to not incur additional computing and storage charges), ensure that you first copy across your Kraken2 files to either your regular server or your laptop. If you want to, you can continue analysis on this instance, following the rest of the [Microbiome Helper SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3).
 
+# When you have finished
 
+You should terminate your Amazon EC2 instance so that you do not incur additional charges. 
+
+1. Go to the [EC2 console](https://console.aws.amazon.com/ec2/). 
+2. Select the instance and click the **"Instance state"** drop down box. 
+3. Select **"Terminate instance"**.
