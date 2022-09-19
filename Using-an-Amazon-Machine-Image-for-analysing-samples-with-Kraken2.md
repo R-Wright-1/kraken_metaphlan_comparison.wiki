@@ -12,18 +12,45 @@ In the account settings you should be able to set up alerts so that you know if 
 
 In addition to following the instructions that we've made below, I also recommend having a read through some of the Amazon tutorials and information pages in order to familiarise yourself with what the overall process is, as well as the terminology used.
 * [Get started with AWS EC2 Linux instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html)
+* [Set up to use Amazon EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html)
+* [Create a key pair](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/get-set-up-for-amazon-ec2.html#create-a-key-pair)
 
 # Initial setup for launching an instance
 
-1. Create a security group:
-2. Create a key pair:
-2a. Select **"Create a new key pair"**. Give the key pair a name, select RSA and .pem if you are going to be logging in from Mac/Linux and .ppk if you will be logging in from Windows.
+### Create a key pair
+
+1. Open the [Amazon EC2 console](https://console.aws.amazon.com/ec2/).
+2. In the navigation pane, choose Network & Security > **Key Pairs**.
+3. Choose **"Create key pair"** (top right orange button).
+4. Enter a name for the key pair.
+5. Choose **RSA** for the key pair type.
+6. Choose .pem if you are going to be logging in from Mac/Linux and .ppk if you will be logging in from Windows.
+6. Select **"Create key pair"**.
+7. The key pair file will be downloaded by your browser and you can move it to whichever location you prefer (note that you will need to know the location of the file). 
+8. If you will use Mac/Linux then go to the Terminal and enter the following command:
+```
+chmod 400 key-pair-name.pem
+```
+You will need to change `key-pair-name.pem` to whatever name your key file has.
+
+### Create a security group
+
+1. Open the [Amazon EC2 console](https://console.aws.amazon.com/ec2/).
+2. In the navigation pane, choose Network & Security > **Security Groups**.
+3. Choose **"Create security group"** (top right orange button).
+4. Enter a name for the security group. Amazon recommends that you add the region that you will use to this name. For example, I have been using the US East region and named my group the following: `RW_SG_useast1`.
+5. Select the default VPC for the region.
+6. You now have to add some rules so that you will be able to access an instance that you create with this security group. There is guidance on the suggested rules for different use cases [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html), but I used the following:
+6a. Choose HTTP from the drop down list. In source, choose "Anywhere". Click add rule.
+6b. Choose HTTPS from the drop down list. In source, choose "Anywhere". Click add rule.
+6c. Choose SSH from the drop down list. In source click "My IP" - this should automatically add your IP address. 
+7. Click **"Create security group"**.
 
 # Launch an AWS instance from the AMI
 
 This section is modified from the [AWS instructions on this topic](https://aws.amazon.com/premiumsupport/knowledge-center/launch-instance-custom-ami/).
 
-1. Open the [EC2 console](https://console.aws.amazon.com/ec2/). Amazon notes that you should select the right region for this - I have been using US East (N. Virginia), but you should choose this to be the same as your security group, selected above. Sometimes different regions may have different availability.
+1. Open the [Amazon EC2 console](https://console.aws.amazon.com/ec2/). Amazon notes that you should select the right region for this - I have been using US East (N. Virginia), but you should choose this to be the same as your security group, selected above. Sometimes different regions may have different availability.
 2. From the navigation bar, choose AMIs.
 3. Find the AMI that we'll use: open the menu next to the search bar and select **Public images**. Type **ami-04ae7dc734c4934ec** into the search bar and press enter. This should bring up an AMI with the name **MicrobiomeHelper2**. 
 4. Select the AMI and the choose **"Launch instance from AMI"** (orange button on the top right).
