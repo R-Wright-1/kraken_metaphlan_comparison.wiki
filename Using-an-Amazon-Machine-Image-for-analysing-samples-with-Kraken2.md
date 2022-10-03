@@ -61,7 +61,7 @@ This section is modified from the [AWS instructions on this topic](https://aws.a
 6. The application and OS images should already show the MicrobiomeHelper2 image.
 7. Now we will choose the instance type: 
     If you want to be able to run the NCBI RefSeq Complete V205 database then I recommend the x2idn.24xlarge instance type. This has 1536 GB memory and costs ~$10 (USD) per hour (as of writing this tutorial). 
-    Note that I was not able to launch this immediately after creating my account because I did not have access to enough vCPUs. My limit was increased immediately to 16 vCPUs by submitting a support request, but only to 96 after speaking with my AWS Account Solution Architect. With 16 vCPUs, you will be able to launch the x1e.4xlarge instance, which has 488 GB memory and is ~$3.33 (USD) per hour. This would allow you plenty of memory for running one of the slightly smaller databases (*e.g.* the ChocoPhlAn 3-equivalent database).  
+    Note that I was not able to launch this immediately after creating my account because I did not have access to enough vCPUs. My limit was increased immediately to 16 vCPUs by submitting a support request, but only to 96 after speaking with my AWS Account Solution Architect. With 16 vCPUs, you will be able to launch the x1e.4xlarge instance, which has 488 GB memory and is ~$3.33 (USD) per hour. This would allow you plenty of memory for running one of the slightly smaller databases (*e.g.* the ChocoPhlAn 3-equivalent database). 
 8. Select a key pair for login. If you already made this above, then select this from the dropdown menu. If If you didn't make a key pair yet then follow those instructions now. 
 9. In the network settings, under firewall, click **"Select existing security group"**. Here, you should choose the security group that you made above. If you didn't make a security group yet then follow those instructions now. 
 10. Now go to Configure storage. You will need to add enough storage here that you can store the database (if you are using NCBI RefSeq Complete database then this is about 1200 GB, for the sizes of the others check the methods section of the paper) as well as your samples and the Kraken2 output files. I would add enough storage for size of database + (size of samples * 2) to ensure that you have enough space for the Kraken2 output files. 
@@ -122,7 +122,7 @@ wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC4w3sEJb4HnsoSAYISndKSa/datase
 
 # Get the Kraken2 database
 
-Now you should choose which database to download based on how much memory/storage space you have. These commands are for downloading some of the databases that we made, but you can choose to download any database now, or make your own if you wish.
+Now you should choose which database to download based on how much memory/storage space you have. These commands are for downloading some of the databases that we made, but you can choose to download any database now, or make your own if you wish. You can see the other databases that we made [here](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC-BkJja8LvlDoNDB4qgnHNa?dl=0).
 Because you could become disconnected during some of this, I recommend using [tmux](https://github.com/tmux/tmux/wiki) or [screen](https://www.gnu.org/software/screen/) or something similar. These allow you to disconnect from the instance while leaving things running in the background, or run multiple things at once. Please see tutorials on these programs if you are unfamiliar.
 
 **NCBI RefSeq Complete V205 database** (the largest and best-performing Kraken2 database)
@@ -170,6 +170,24 @@ wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACVEkoq0hoz2usDaU_eLRtqa/databa
 wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADyAmDrH-dYLEDFBVTKsQVma/databases/kraken2_chocophlanV30-201901/genomes_added.txt?dl=1 -O genomes_added.txt
 wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADVcKnDoMEnu1XR5hE8Kn63a/databases/kraken2_chocophlanV30-201901/seqid2taxid.map?dl=1 -O seqid2taxid.map
 ```
+
+You can used the md5 files on Dropbox to check that the databases copied across correctly. 
+
+# Make a ramdisk for loading your database into memory
+
+This means that you won't need to load the database into memory before running each sample into it. It is likely to speed things up, unless you are only running a single sample.
+You can make the ramdisk with the following commands:
+```
+sudo mkdir /mnt/ramdisk
+sudo mount -t ramfs -o size=1250g ramfs /mnt/ramdisk
+```
+
+Copy the database into the ramdisk (change the database name if you used a different one):
+```
+sudo cp -r kraken2_RefSeqV205_Complete /mnt/ramdisk/
+```
+
+You can check whether it has copied across into memory by running ```free -g```. If it is copied then the amount of "available" space should be approximately the amount of memory your instance has - the size of your database - in my case, I have 375 available after loading the database.
 
 # Run Kraken2 and Bracken on your samples
 
