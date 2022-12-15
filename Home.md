@@ -1,6 +1,8 @@
 Welcome to the kraken_metaphlan_comparison wiki!
 
-This repository contains information on all analyses carried out for Wright, Comeau and Langille (under revision, preprint available [here](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1)) **From defaults to databases: parameter and database choice dramatically impact the performance of metagenomic taxonomic classification tools**
+This repository contains information on all analyses carried out for Wright, Comeau and Langille (in press, preprint available [here](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1)) **From defaults to databases: parameter and database choice dramatically impact the performance of metagenomic taxonomic classification tools**
+
+Some of this will probably change over time with updates to the databases etc, but the version that was current at the time the paper was accepted for publication is the 2022-09 (September 19th 2022) archive. 
 
 Please get in touch with [Robyn Wright](mailto:robyn.wright@dal.ca) with any questions.
 
