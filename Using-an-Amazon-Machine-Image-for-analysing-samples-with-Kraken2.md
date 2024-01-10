@@ -129,34 +129,9 @@ Because you could become disconnected during some of this, I recommend using [tm
 ```
 mkdir kraken2_RefSeqV205_Complete
 cd kraken2_RefSeqV205_Complete
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AABc_b055OqTprx94rgjq9aka/databases/kraken2_RefSeqV205_Complete/database150mers.kmer_distrib?dl=1 -O database150mers.kmer_distrib
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADtq94jLVtSlQSlmd5nvcF8a/databases/kraken2_RefSeqV205_Complete/database150mers.kraken?dl=1 -O database150mers.kraken
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAi5uQc4_-iGWqYqTsprNR_a/databases/kraken2_RefSeqV205_Complete/opts.k2d?dl=1 -O opts.k2d
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAASzwjcMHSmaEUb1aNROwXXa/databases/kraken2_RefSeqV205_Complete/taxo.k2d?dl=1 -O taxo.k2d
-mkdir hash_split
-cd hash_split
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADQEqhI8tpX18ba8qqUBwDqa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_1?dl=1 -O hash_split_1
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAhdfIuH_YzfOjSajgfRc79a/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_2?dl=1 -O hash_split_2
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAACU1YCiCKIbmpAskMNQuhxa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_3?dl=1 -O hash_split_3
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACoTmP_XVVbfJaMr7a6CgNNa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_4?dl=1 -O hash_split_4
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAAEO2YBB43VNrogjVYJjwtwa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_5?dl=1 -O hash_split_5
-wget https://www.dropbox.com/sh/lvlz2wpsssvsrad/AADV-DglW50n2ptpJj-6ZCZJa/databases/kraken2_RefSeqV205_Complete/hash_split/hash_split_6?dl=1 -O hash_split_6
-
-mv hash_split_1 hash.k2d
-cat hash_split_2 >> hash.k2d
-rm hash_split_2
-cat hash_split_3 >> hash.k2d
-rm hash_split_3
-cat hash_split_4 >> hash.k2d
-rm hash_split_4
-cat hash_split_5 >> hash.k2d
-rm hash_split_5
-cat hash_split_6 >> hash.k2d
-rm hash_split_6
-cd ..
-mv hash_split/hash.k2d .
-rm -r hash_split
+aws s3 cp --recursive --no-sign-request s3://kraken2-ncbi-refseq-complete-v205/Kraken2_RefSeqCompleteV205 .
 ```
+*This database is now hosted on AWS, so these instructions have been changed from previous versions to reflect this*
 
 **ChocoPhlAn 3-equivalent database** (approx. 73 GB database with good trade-off between small size and reasonable classification accuracy)
 ```
