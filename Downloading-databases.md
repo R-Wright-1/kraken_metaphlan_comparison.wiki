@@ -1,10 +1,10 @@
-*****  DATABASES  *****
+# DATABASES
 
 Note that this was taken from the [Dropbox README](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AACQYzQmGc8hXl1R5rZrbz9Ra/databases?dl=0&preview=README.txt&subfolder_nav_tracking=1). 
 
 This folder contains a folder for each database as well as md5 sum files for checking each database against. 
 
-*** Please note that to download many of these files from the command line (i.e. using wget), you will need to change the =0 at the end of the link to =1 ***
+** Please note that to download many of these files from the command line (i.e. using wget), you will need to change the =0 at the end of the link to =1 **
 
 * All databases were built specifically for this project aside from the kraken2_minikraken2_v2_8GB_201904_UPDATE and the kraken2_standard_0521 (which were downloaded from https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads and https://benlangmead.github.io/aws-indexes/k2, respectively). 
 
