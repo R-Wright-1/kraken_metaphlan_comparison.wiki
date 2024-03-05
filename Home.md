@@ -21,3 +21,5 @@ We were having some issues with our "unlimited" Dropbox account in that it was r
 ```
 aws s3 cp --recursive --no-sign-request s3://kraken2-ncbi-refseq-complete-v205/Kraken2_RefSeqCompleteV205 .
 ```
+
+Details on downloading the other databases are [here](https://github.com/R-Wright-1/kraken_metaphlan_comparison/wiki/Downloading-databases).
